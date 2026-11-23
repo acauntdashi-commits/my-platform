@@ -53,6 +53,8 @@ function generateTask() {
 function showTask() {
     generateTask();
     addition.textContent = taskA + " " + taskOperation + " " + taskB + " = ?";
+    feedback.textContent = "";
+    feedback.classList.remove("good", "bad");
 }
 
 newTaskButton.addEventListener("click", showTask);
@@ -63,7 +65,13 @@ function checkAnswer() {
         return;
     }
     const guess = Number(answerInput.value);
-    console.log("Твой ответ:", guess, "— правильный:", taskC);
+    if (guess === taskC) {
+        feedback.textContent = "Правильно";
+        feedback.classList.add("good");
+    } else {
+        feedback.textContent = "Мимо. Правильный ответ: " + taskC;
+        feedback.classList.add("bad");
+    }
 }
 
 checkButton.addEventListener("click", checkAnswer);

@@ -367,3 +367,11 @@ text-align: center;
 .wrapper {
   overflow-x: auto;
 }
+
+/* ЗАДАНИЕ: классы для вердикта */
+.good {
+    color: green;
+}
+.bad {
+    color: red;
+}
