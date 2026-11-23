@@ -55,7 +55,7 @@ function showTask() {
     generateTask();
     addition.textContent = taskA + " " + taskOperation + " " + taskB + " = ?";
     feedback.textContent = "";
-    feedback.classList.remove("good", "bad");
+    feedback.classList.remove("good", "bad", "gold");
 }
 
 newTaskButton.addEventListener("click", showTask);
@@ -68,8 +68,13 @@ function checkAnswer() {
     const guess = Number(answerInput.value);
     if (guess === taskC) {
         streak = streak + 1;
-        feedback.textContent = "Правильно. Счет: " + streak;
-        feedback.classList.add("good");
+        if (streak === 5) {
+            feedback.textContent = "Пять подряд! 🔥 Счет: 5";
+            feedback.classList.add("gold");
+        } else {
+            feedback.textContent = "Правильно. Счет: " + streak;
+            feedback.classList.add("good");
+        }
     } else {
         streak = 0;
         feedback.textContent = "Мимо. Правильный ответ: " + taskC;
