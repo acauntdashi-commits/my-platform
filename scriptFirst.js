@@ -12,6 +12,7 @@ let taskA;
 let taskB;
 let taskC;
 let taskOperation;
+let streak = 0;
 
 function pickOperation() {
     let operation;
@@ -66,9 +67,11 @@ function checkAnswer() {
     }
     const guess = Number(answerInput.value);
     if (guess === taskC) {
-        feedback.textContent = "Правильно";
+        streak = streak + 1;
+        feedback.textContent = "Правильно. Счет: " + streak;
         feedback.classList.add("good");
     } else {
+        streak = 0;
         feedback.textContent = "Мимо. Правильный ответ: " + taskC;
         feedback.classList.add("bad");
     }
