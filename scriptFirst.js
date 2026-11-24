@@ -68,13 +68,18 @@ function checkAnswer() {
     const guess = Number(answerInput.value);
     if (guess === taskC) {
         streak = streak + 1;
-        if (streak === 5) {
+        if (streak === 10) {
+            feedback.textContent = "Десять подряд! 🏆 Счет: 10";
+            feedback.classList.add("gold");
+        } else if (streak === 5) {
             feedback.textContent = "Пять подряд! 🔥 Счет: 5";
             feedback.classList.add("gold");
         } else {
             feedback.textContent = "Правильно. Счет: " + streak;
             feedback.classList.add("good");
         }
+        answerInput.value = "";
+        setTimeout(showTask, 2000); // таймер
     } else {
         streak = 0;
         feedback.textContent = "Мимо. Правильный ответ: " + taskC;
