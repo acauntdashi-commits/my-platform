@@ -378,3 +378,34 @@ text-align: center;
 .gold {
     color: orange;
 }
+
+/* пример крупным, по центру, ч/б */
+#addition {
+    font-size: 72px;      /* подгони на глаз: 56–80px */
+    text-align: center;
+    color: #222;          /* почти чёрный */
+    padding: 40px 0;
+}
+
+/* панель справа */
+.game {
+    display: flex;        /* главный блок и панель рядом */
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.panel {
+    width: 160px;
+}
+
+.stat {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 28px;
+}
