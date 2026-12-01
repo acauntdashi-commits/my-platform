@@ -7,6 +7,8 @@ const addition = document.querySelector("#addition");
 const feedback = document.querySelector("#feedback");
 const correctCounter = document.querySelector("#correctCount");
 const wrongCounter = document.querySelector("#wrongCount");
+const timeLeftBox = document.querySelector("#timeLeft");
+const restartButton = document.querySelector("#restartButton");
 
 // --- Ящики для текущей задачи ---
 
@@ -16,6 +18,8 @@ let taskC;
 let streak = 0;
 let correctCount = 0;
 let wrongCount = 0;
+let secondsLeft = 60;
+let timerId = null; // здесь живет тикающий таймер
 
 function calculate(a, b) {
     let c = a * b;
@@ -68,7 +72,37 @@ function checkAnswer() {
     }
 }
 
+function startGame() {
+
+    if (timerId !== null) {
+        clearInterval(timerId); // погасить старый таймер, если был
+    }
+    secondsLeft = 60;
+    correctCount = 0;
+    wrongCount = 0;
+    streak = 0;
+    correctCounter.textContent = correctCount;
+    wrongCounter.textContent = wrongCount;
+    answerInput.disabled = false;
+    showTask();
+
+    timerId = setInterval(tick, 1000);
+}
+
+function tick() {
+    secondsLeft = secondsLeft - 1;
+    timeLeftBox.textContent = secondsLeft;
+
+    if (secondsLeft === 0) {
+        clearInterval(timerId); // остановить тиканье
+        answerInput.disabled = true; // закрыть ввод
+        feedback.textContent = "Минута вышла! Верных ответов: " + correctCount;
+        feedback.classList.add("gold");
+    }
+}
 checkButton.addEventListener("click", checkAnswer);
+restartButton.addEventListener("click", startGame);
+startGame(); // первый запуск при загрузке страницы
 
 
 
