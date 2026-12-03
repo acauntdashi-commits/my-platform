@@ -35,13 +35,13 @@ function generateTask() {
 function showTask() {
     generateTask();
     addition.textContent = taskA +  " × " + taskB + " = ?";
-    feedback.textContent = "";
-    feedback.classList.remove("good", "bad", "gold");
 }
 
 newTaskButton.addEventListener("click", showTask);
 
 function checkAnswer() {
+    feedback.textContent = "";
+    feedback.classList.remove("good", "bad", "gold");
     if (answerInput.value === "") {
         console.log("Поле пустое");
         return;
@@ -62,7 +62,8 @@ function checkAnswer() {
             feedback.classList.add("good");
         }
         answerInput.value = "";
-        setTimeout(showTask, 2000); // таймер
+        showTask();
+        answerInput.focus(); //курсор сам встает в поле
     } else {
         streak = 0;
         wrongCount = wrongCount + 1;
