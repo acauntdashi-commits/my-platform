@@ -20,6 +20,8 @@ let correctCount = 0;
 let wrongCount = 0;
 let secondsLeft = 60;
 let timerId = null; // здесь живет тикающий таймер
+let errorQueue = []; // список примеров на повтор
+let correctSinceError = 0; // сколько верных подряд после последней ошибки
 
 function calculate(a, b) {
     let c = a * b;
@@ -27,8 +29,15 @@ function calculate(a, b) {
 }
 
 function generateTask() {
-    taskA = Math.floor(Math.random() * 8) + 2; // случайное целое от 2 до 9
-    taskB = Math.floor(Math.random() * 8) + 2; // случайное целое от 2 до 9
+   if (errorQueue.length > 0 && correctSinceError >= 3) {
+        const saved = errorQueue.shift(); // достаём самый старый повтор
+        taskA = saved[0];
+        taskB = saved[1];
+        correctSinceError = 0; // и следующий повтор — снова через три верных
+    } else {
+        taskA = Math.floor(Math.random() * 8) + 2;
+        taskB = Math.floor(Math.random() * 8) + 2;
+    }
     taskC = calculate(taskA, taskB);
 }
 
@@ -50,6 +59,7 @@ function checkAnswer() {
     if (guess === taskC) {
         streak = streak + 1;
         correctCount = correctCount + 1;
+        correctSinceError = correctSinceError + 1;
         correctCounter.textContent = correctCount;
         if (streak === 10) {
             feedback.textContent = "Десять подряд! 🏆 Счет: 10";
@@ -70,6 +80,8 @@ function checkAnswer() {
         wrongCounter.textContent = wrongCount;
         feedback.textContent = "Мимо. Правильный ответ: " + taskC;
         feedback.classList.add("bad");
+        errorQueue.push([taskA, taskB]); // в [] пара - пакетик с двумя числами
+        correctSinceError = 0;
     }
 }
 
@@ -82,6 +94,8 @@ function startGame() {
     correctCount = 0;
     wrongCount = 0;
     streak = 0;
+    errorQueue = []; // очередь повторов с чистого листа
+    correctSinceError = 0;
     correctCounter.textContent = correctCount;
     wrongCounter.textContent = wrongCount;
     answerInput.disabled = false;
